@@ -8,10 +8,10 @@ DPV = "${@'.'.join(d.getVar('PV').split('.')[0:3])}"
 TF_MAJOR = "${@(d.getVar('PV').split('.') + ['0', '0', '0'])[0]}"
 TF_MINOR = "${@(d.getVar('PV').split('.') + ['0', '0', '0'])[1]}"
 TF_PATCH = "${@(d.getVar('PV').split('.') + ['0', '0', '0'])[2]}"
-PV = "2.4.0"
+PV = "2.4.1"
 SRCREV_FORMAT = "litert_tensorflow"
 
-SRCREV_litert = "14b37ee5489894161548390f448c4a68c94f4ce5"
+SRCREV_litert = "28e1e805d5abc7ecd1951f8cf0fbde739cd6f709"
 SRCREV_tensorflow = "a481b10260dfdf833a1b16007eead49c1d7febf3"
 
 SRC_URI = "git://github.com/google-ai-edge/LiteRT.git;name=litert;branch=release/2.4.0;protocol=https;lfs=0 \
