@@ -79,7 +79,7 @@ EXTRA_OECMAKE:append = " \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
 "
 
-do_configure[network] = "1"
+do_configure[network] = True
 
 # cmake.bbclass maps every 32-bit ARM tune to the generic processor name
 # "arm". cpuinfo requires an ARM version (armv5-armv8) and otherwise omits

@@ -83,7 +83,7 @@ EXTRA_OECMAKE:append = " \
   -DTFLITE_HOST_TOOLS_DIR=${WORKDIR}/recipe-sysroot-native/usr/bin/ \
  "
 
-do_configure[network] = "1"
+do_configure[network] = True
 
 do_configure:prepend() {
     rm -rf ${S}/tensorflow/lite/tools/cmake/modules/Findabsl.cmake
