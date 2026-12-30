@@ -98,7 +98,7 @@ EXTRA_OECMAKE:append = " \
   -DTFLITE_HOST_TOOLS_DIR=${WORKDIR}/recipe-sysroot-native/usr/bin/ \
 "
 
-do_configure[network] = "1"
+do_configure[network] = True
 
 do_configure:append() {
     if [ -e ${S}/tensorflow/lite/tools/pip_package/riscv32_pthread.patch ]; then
