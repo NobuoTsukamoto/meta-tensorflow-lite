@@ -17,7 +17,7 @@ SRC_URI = " \
     git://github.com/tensorflow/tensorflow.git;name=tensorflow;branch=r${BPV};protocol=https \
     file://001-Set-CMAKE-SYSTEM-PROCESSOR.patch \
     file://001-flatbuffers.cmake.patch \
-    file://001-protobuf.cmake.patch \
+    file://001-find-protobuf-for-benchmark.patch \
     https://storage.googleapis.com/download.tensorflow.org/models/mobilenet_v1_2018_02_22/mobilenet_v1_1.0_224.tgz;name=model \
 "
 
@@ -88,6 +88,7 @@ do_configure[network] = True
 do_configure:prepend() {
     rm -rf ${S}/tensorflow/lite/tools/cmake/modules/Findabsl.cmake
     rm -rf ${S}/tensorflow/lite/tools/cmake/modules/FindEigen3.cmake
+    rm -rf ${S}/tensorflow/lite/tools/cmake/modules/FindProtobuf.cmake
 }
 
 do_configure:append() {

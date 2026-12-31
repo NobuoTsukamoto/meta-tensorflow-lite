@@ -1,0 +1,32 @@
+Subject: [PATCH] lite: Find Protobuf in the parent scope for benchmark_model
+
+The imported target from CMake's FindProtobuf is scoped to the directory
+that calls find_package and its children. Make it visible to benchmark_model
+when using the Protobuf provided by the Yocto sysroot.
+Also link the public Abseil check target required by the generated code.
+
+Upstream-Status: Inappropriate [Yocto uses CMake's FindProtobuf module]
+
+diff --git a/tensorflow/lite/CMakeLists.txt b/tensorflow/lite/CMakeLists.txt
+--- a/tensorflow/lite/CMakeLists.txt
++++ b/tensorflow/lite/CMakeLists.txt
+@@ -844,6 +844,8 @@
+ # Add the profiling proto directory.
+ add_subdirectory(${TFLITE_SOURCE_DIR}/profiling/proto)
+ 
++find_package(Protobuf REQUIRED)
++
+ # Add the benchmark result proto directory.
+ add_subdirectory(${TFLITE_SOURCE_DIR}/tools/benchmark/proto)
+ 
+diff --git a/tensorflow/lite/tools/benchmark/CMakeLists.txt b/tensorflow/lite/tools/benchmark/CMakeLists.txt
+--- a/tensorflow/lite/tools/benchmark/CMakeLists.txt
++++ b/tensorflow/lite/tools/benchmark/CMakeLists.txt
+@@ -53,6 +53,7 @@ list(APPEND TFLITE_BENCHMARK_LIBS
+   model_runtime_info_proto
+   benchmark_result_proto
+   protobuf::libprotobuf
++  absl::absl_check
+   absl::log
+ )
+ 
