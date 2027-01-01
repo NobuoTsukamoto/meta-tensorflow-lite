@@ -1,0 +1,25 @@
+Upstream-Status: Pending
+
+diff --git a/tensorflow/lite/CMakeLists.txt b/tensorflow/lite/CMakeLists.txt
+--- a/tensorflow/lite/CMakeLists.txt
++++ b/tensorflow/lite/CMakeLists.txt
+@@ -844,6 +844,8 @@
+ # Add the profiling proto directory.
+ add_subdirectory(${TFLITE_SOURCE_DIR}/profiling/proto)
+ 
++find_package(Protobuf REQUIRED)
++
+ # Add the benchmark result proto directory.
+ add_subdirectory(${TFLITE_SOURCE_DIR}/tools/benchmark/proto)
+ 
+diff --git a/tensorflow/lite/tools/benchmark/CMakeLists.txt b/tensorflow/lite/tools/benchmark/CMakeLists.txt
+--- a/tensorflow/lite/tools/benchmark/CMakeLists.txt
++++ b/tensorflow/lite/tools/benchmark/CMakeLists.txt
+@@ -53,6 +53,7 @@ list(APPEND TFLITE_BENCHMARK_LIBS
+   model_runtime_info_proto
+   benchmark_result_proto
+   protobuf::libprotobuf
++  absl::absl_check
+   absl::log
+ )
+ 
