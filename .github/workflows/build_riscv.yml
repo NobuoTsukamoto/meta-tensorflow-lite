@@ -107,6 +107,8 @@ jobs:
           cat <<EOF> conf/auto.conf
           BB_NUMBER_THREADS = "2"
           PARALLEL_MAKE = "-j 2"
+          PTEST_ENABLED:pn-python3 = "0"
+          PTEST_ENABLED:pn-python3-numpy = "0"
           EOF
           cat conf/auto.conf
           MACHINE=${{matrix.target_machine}} bitbake python3-tensorflow-lite libtensorflow-lite \
