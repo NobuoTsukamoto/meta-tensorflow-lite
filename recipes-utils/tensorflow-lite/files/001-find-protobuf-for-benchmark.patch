@@ -1,11 +1,4 @@
-Subject: [PATCH] lite: Find Protobuf in the parent scope for benchmark_model
-
-The imported target from CMake's FindProtobuf is scoped to the directory
-that calls find_package and its children. Make it visible to benchmark_model
-when using the Protobuf provided by the Yocto sysroot.
-Also link the public Abseil check target required by the generated code.
-
-Upstream-Status: Inappropriate [Yocto uses CMake's FindProtobuf module]
+Upstream-Status: Pending
 
 diff --git a/tensorflow/lite/CMakeLists.txt b/tensorflow/lite/CMakeLists.txt
 --- a/tensorflow/lite/CMakeLists.txt
